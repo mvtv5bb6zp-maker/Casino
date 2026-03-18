@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+    <head>
+        <title>Nachricht</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </head>
+    <body>
+        <style>
+            body{
+                background: #2b0a12;
+                display: flex;
+                justify-content: center;
+                align-items: flex-start; /* WICHTIG */
+                margin: 0;
+                padding: 40px 0;
+            }
+            .letter{
+                background: #fff8dc;
+                width: 300px;
+                padding: 30px;
+                border-radius: 10px;
+                box-shadow: 
+                    0 10px 30px rgba(0,0,0,0.5),
+                    inset 0 0 20px rgba(0,0,0,0.1);
+                transform: rotate(-2deg);
+            }
+            .letter p{
+                font-family: "Great Vibes", cursive;
+                font-size: 24px;
+                color: #3b2f2f;
+                line-height: 1.6;
+            }
+            button{
+                block-size: 30px;
+            }
+        </style>
+        <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+        
+        <div class="letter">
+            <p>Liebe Emily,<br><br>
+                Rosen sind rot<br>
+                Wasser ist blau<br>
+                Ich mag Toastbrot<br>
+                Du bist richtig schlau<br>
+                Und ich trinke hier meinen Kakau<br>
+                Und ich weiß genau<br>
+                Du bist eine wunderschöne Frau<br>
+                Eine wunderbare Dame<br>
+                Mit nicht nur einer Gabe<br>
+                Sondern ganz vielen<br>
+                Und ja, es sind auch mehr als sieben<br>
+                Aber nicht deswegen will ich dich lieben<br>
+                Denn ich hab mich für dich entschieden<br>
+                Ich will dich immer mehr lieben<br>
+                Was soll ich jetzt noch sagen<br>
+                Mir knurt schon so langsam der Magen<br>
+                Daher muss jetzt dieses Gedicht so langsam enden<br>
+                Somit tue ich diesen Brief versenden<br>
+                Und übergebe ihn in guten Händen<br><br>
+                S.
+            </p>
+        </div>
+        <button onclick="zurueck()">zurück</button>
+        <script>
+            let geld = Number(localStorage.getItem("geld"));
+            function zurueck(){
+                window.location.href="index.html"
+            }
+        </script>
+    </body>
+</html>

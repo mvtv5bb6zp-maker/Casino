@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<head>
+    <title>Casino</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+    <style>
+        body{
+            background: linear-gradient(135deg, #2b0a12, #5a0f1f);
+            font-family: "Cinzel", serif;
+            margin: 0;
+            color: #f5f5f5;
+        }
+        header{
+            background: linear-gradient(90deg, #8b0015, #b3122f);
+            text-align: center;
+            padding: 20px;
+            border-bottom: 3px solid gold;
+        }
+        header h1{
+            font-family: "Great Vibes", cursive;
+            margin: 0;
+            font-size: 36px;
+            color: gold;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px rgba(255,215,0,0.6);
+        }
+        button{
+            background: gold;
+            color: black;
+            border: none;
+            padding: 12px 25px;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            font-family: "Cinzel", serif;
+            display: block;
+            margin: 20px auto;
+        }
+        button:hover{
+            background: #ffd700;
+            box-shadow: 0 0 10px gold;
+        }
+        .Slots{
+            text-align: center;
+            font-size: 25px;
+            font-weight: bold;
+        }
+        .Geld{
+            font-size: 20px;
+            font-weight: bold;
+        }
+        .Shop{
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+        .BernardNachricht{
+            font-family: sans-serif;
+        }
+    </style>
+    <header>
+        <h1>Casino</h1>
+    </header>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+    <div id="geld" class="Geld">Geld:</div>
+    <div class="Slots">
+        <p>🎰 Glücksspiel Automat 🎰</p>
+            <button id="spin" onclick="spin()">Spin</button>
+        <div id="result">- - -</div>
+        <div id="nachricht"></div>
+    </div>
+    <br>
+    <p><b><u>Bernard's Shop</u></b></p>
+    <div class="BernardNachricht">
+        <p>Bernard verkauft eine geheime Nachricht mit einem unbekannten Absender...</p>
+    </div>
+    <div class="Shop">
+        <img src="New Piskel (1).png" width="100">
+            <button onclick="Briefoeffnen()">100$</button>
+    </div>
+
+    <script>
+        function Briefoeffnen(){
+            const button = document.getElementById("brief");
+            if(geld > 99){
+                geld = geld - 100;
+                localStorage.setItem("geld", geld);
+                window.location.href = "Nachricht.html";
+            }
+        }
+        function Briefoeffnen2(){
+            window.location.href="Nachricht.html";
+        }
+        let geld = Number(localStorage.getItem("geld")) || 0;
+        document.getElementById("geld").innerText = "Geld: "+ geld+"$";
+        const symbole = ["♥️", "⭐", "💎", "💖"];
+        function spin(){
+            let count = 0;
+            let animation = setInterval(() => {
+                let a = symbole[Math.floor(Math.random()*symbole.length)];
+                let b = symbole[Math.floor(Math.random()*symbole.length)];
+                let c = symbole[Math.floor(Math.random()*symbole.length)];
+                count++;
+                document.getElementById("result").innerText = a+" "+b+" "+c;
+                if(count > 15){
+                    clearInterval(animation);
+                    if(a === "♥️" && b === "♥️" && c === "♥️"){
+                        document.getElementById("nachricht").innerText = "Ich liebe dich♥️";
+                        geld = geld + 20;
+                        document.getElementById("geld").innerText = "Geld: "+ geld+"$";
+                    } else if(a === "💖" && b === "💖" && c === "💖"){
+                        document.getElementById("nachricht").innerText = "Ich liebe dich so sehr💖";
+                        geld = geld + 20;
+                        document.getElementById("geld").innerText = "Geld: "+ geld+"$";
+                    } else if(a === "⭐" && b === "⭐" && c === "⭐"){
+                        document.getElementById("nachricht").innerText = "Du bist viel zu schön⭐";
+                        geld = geld + 20;
+                        document.getElementById("geld").innerText = "Geld: "+ geld+"$";
+                    } else if(a === "💎" && b === "💎" && c === "💎"){
+                        document.getElementById("nachricht").innerText = "Du bist für mich der wertvollste Mensch💎";
+                        geld = geld + 20;
+                        document.getElementById("geld").innerText = "Geld: "+ geld+"$";
+                    } else{
+                        document.getElementById("nachricht").innerText = "";
+                    }
+                    document.getElementById("geld").innerText = "Geld: "+ geld+"$";
+                }
+            }, 80);
+        }
+    </script>
+</body>
+</html>
